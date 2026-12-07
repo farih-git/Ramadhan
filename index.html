@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berbagi Ramadhan 2027 · Kuis Islami</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--em:#06352b;--em2:#0b5a46;--gold:#f6c944;--gold2:#ffe9a3;--cream:#fff8e6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#04251d;color:var(--cream);font-family:'Nunito',system-ui,sans-serif}
+#app{position:relative;height:100%;max-width:460px;margin:auto;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#0f7a5c 0%,var(--em2) 35%,var(--em) 75%,#031c16 100%)}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);animation:tw 2.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.4)}}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:22px 22px 28px;overflow-y:auto;z-index:2}
+.scr.on{display:flex;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ar{font-family:'Aref Ruqaa',serif;color:var(--gold);line-height:1.25}
+.script{font-family:'Dancing Script',cursive;color:var(--gold2)}
+h1{margin:0;font-size:2.6rem}
+.sub{opacity:.85;text-align:center;font-size:.92rem;line-height:1.5}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:3px 12px;font-size:.72rem;letter-spacing:.08em;margin-bottom:10px}
+/* intro */
+#intro{justify-content:flex-end;text-align:center;padding-bottom:40px}
+.lamps{position:absolute;top:0;left:0;right:0;height:300px;pointer-events:none}
+.lamp{position:absolute;top:0;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate}
+.lamp svg{display:block;filter:drop-shadow(0 0 14px rgba(246,201,68,.7))}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.moon{position:absolute;top:70px;left:50%;margin-left:-60px;width:120px;animation:float 5s ease-in-out infinite alternate;filter:drop-shadow(0 0 22px rgba(255,233,163,.65))}
+@keyframes float{to{transform:translateY(14px) rotate(6deg)}}
+.mosque{position:absolute;bottom:0;left:0;width:100%;opacity:.5;z-index:1}
+#intro>*:not(.moon):not(.lamps):not(.mosque){position:relative;z-index:3}
+.btn{font:800 1.05rem 'Nunito';border:0;border-radius:16px;padding:15px 22px;width:100%;color:#3a2a00;background:linear-gradient(180deg,#ffe28a,#f0b92c);box-shadow:0 5px 0 #a87a10,0 10px 24px rgba(0,0,0,.35);cursor:pointer;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a87a10}
+.btn:disabled{opacity:.6}
+/* form */
+.card{width:100%;background:rgba(255,248,230,.07);border:1px solid rgba(246,201,68,.35);border-radius:22px;padding:20px;backdrop-filter:blur(6px)}
+label{display:block;font-weight:800;font-size:.85rem;color:var(--gold2);margin:12px 0 6px}
+input{width:100%;padding:14px;border-radius:13px;border:2px solid rgba(246,201,68,.3);background:rgba(0,0,0,.28);color:#fff;font:600 1rem 'Nunito';outline:0}
+input:focus{border-color:var(--gold)}
+.err{color:#ffb4a8;font-size:.85rem;min-height:1.2em;margin:8px 0 12px}
+.lv{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:18px}
+.lv button{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:18px;border:1px solid rgba(246,201,68,.45);background:rgba(255,248,230,.08);color:var(--cream);font:800 1.1rem 'Nunito';cursor:pointer}
+.lv button small{display:block;font-weight:400;opacity:.75;font-size:.8rem}
+.lv button:active{background:rgba(246,201,68,.2)}
+.lv b{font-size:1.8rem}
+/* quiz */
+.bar{width:100%;height:9px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff1b8);transition:width .4s}
+.meta{width:100%;display:flex;justify-content:space-between;font-size:.8rem;opacity:.85}
+.q{font-size:1.28rem;font-weight:800;text-align:center;margin:24px 0 20px;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:11px;width:100%}
+.opt{padding:15px 16px;border-radius:15px;border:2px solid rgba(246,201,68,.35);background:rgba(255,248,230,.08);color:var(--cream);font:700 1rem 'Nunito';text-align:left;cursor:pointer}
+.opt.ok{background:#1faa6b;border-color:#8ff0c0;color:#fff}
+.opt.no{background:#a63d33;border-color:#ff9d90;color:#fff}
+/* result */
+#res{text-align:center;justify-content:center}
+.score{font-size:4.6rem;font-weight:800;color:var(--gold);line-height:1;margin:6px 0}
+.qr{width:150px;height:150px;margin:14px auto 6px;border-radius:16px;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--gold2);background:rgba(255,255,255,.06)}
+.fall{position:absolute;top:-20px;color:var(--gold);animation:fall linear infinite;pointer-events:none;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.mute{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,201,68,.5);background:rgba(0,0,0,.35);color:var(--gold);font-size:1.1rem}
+.fine{font-size:.72rem;opacity:.6;text-align:center;margin-top:14px}
+#musp{display:none;position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:12px;z-index:9;width:210px;padding:12px;border-radius:16px;background:rgba(3,28,22,.94);border:1px solid var(--gold);flex-direction:column;gap:8px;font-size:.85rem}
+#musp.on{display:flex}
+#musp b{color:var(--gold)}
+#musp small{opacity:.6;font-size:.7rem}
+#musp button{padding:10px;border-radius:12px;border:1px solid rgba(246,201,68,.4);background:rgba(255,248,230,.08);color:var(--cream);font:700 .85rem 'Nunito';text-align:left}
+#musp button.sel{background:var(--gold);color:#3a2a00}
+</style>
+</head>
+<body>
+<div id="app">
+<button class="mute" id="mus" aria-label="Pilih musik" style="right:60px">🎵</button>
+<div id="musp"></div>
+<button class="mute" id="mute" aria-label="Suara">🔊</button>
+<div class="stars" id="stars"></div>
+
+<section class="scr on" id="intro">
+  <svg class="moon" viewBox="0 0 100 100"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="36" fill="#000"/></mask><radialGradient id="mg"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#f1b92f"/></radialGradient></defs><circle cx="46" cy="52" r="40" fill="url(#mg)" mask="url(#m)"/></svg>
+  <div class="lamps" id="lamps"></div>
+  <svg class="mosque" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice"><path fill="#021a14" d="M0 110V80h30V60l8-14 8 14v20h24V50q22-34 44 0v30h30V30l6-14 6 14v50h30V66q36-60 72 0v14h26V56l8-18 8 18v24h26V70q18-26 36 0v10h28v30z"/></svg>
+  <div class="tag">EARLY ACCESS · 2027</div>
+  <div class="ar" style="font-size:3.4rem">رمضان كريم</div>
+  <h1 class="script">Berbagi Ramadhan</h1>
+  <p class="sub">Main kuis islami, kumpulin pahala &amp;<br>siapa tahu dapat hadiah spesial ✨</p>
+  <button class="btn" id="go" style="margin-top:14px">Bismillah, Mulai</button>
+  <p class="fine" style="margin-top:12px">Dikembangkan oleh <b>Farih</b> ✨</p>
+</section>
+
+<section class="scr" id="form">
+  <div class="ar" style="font-size:2.2rem;margin-top:30px">Ahlan wa sahlan</div>
+  <p class="sub" style="margin:4px 0 18px">Isi dulu ya, biar hadiahnya nyampe ke kamu.</p>
+  <div class="card">
+    <label for="nm">Nama</label>
+    <input id="nm" maxlength="40" placeholder="Nama kamu" autocomplete="name">
+    <label for="hp">Nomor telepon / WhatsApp</label>
+    <input id="hp" inputmode="tel" maxlength="16" placeholder="08xxxxxxxxxx" autocomplete="tel">
+    <div class="err" id="err"></div>
+    <button class="btn" id="next">Lanjut</button>
+  </div>
+  <p class="fine">Satu nomor hanya bisa bermain satu kali.<br>Pemenang dipilih dari peserta tercepat yang menyelesaikan kuis.</p>
+</section>
+
+<section class="scr" id="level">
+  <div class="ar" style="font-size:2.1rem;margin-top:30px">Pilih Levelmu</div>
+  <p class="sub" id="hi"></p>
+  <div class="lv">
+    <button data-l="SD"><b>🌙</b><span>SD<small>Pengetahuan dasar Ramadhan</small></span></button>
+    <button data-l="SMP"><b>🕌</b><span>SMP<small>Sedikit lebih menantang</small></span></button>
+    <button data-l="SMA"><b>⭐</b><span>SMA<small>Sejarah &amp; fikih Ramadhan</small></span></button>
+  </div>
+</section>
+
+<section class="scr" id="quiz">
+  <div class="meta"><span id="lvl"></span><span id="cnt"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="q" id="q"></div>
+  <div class="opts" id="opts"></div>
+</section>
+
+<section class="scr" id="res">
+  <div class="ar" style="font-size:2.3rem">Terima kasih telah bermain</div>
+  <p class="sub">Skor kamu</p>
+  <div class="score" id="sc"></div>
+  <p class="sub" id="msg"></p>
+  <div class="card" style="margin-top:14px">
+    <p class="sub" style="margin:0">🎁 Hadiah akan dikirim lewat pesan ke nomor<br><b id="hpv"></b><br>berisi ucapan + QR untuk di-scan.</p>
+    <div class="qr" id="qr">QR hadiah<br>(menyusul)</div>
+  </div>
+  <p class="fine">Selamat menunaikan ibadah puasa 🌙<br>Taqabbalallahu minna wa minkum<br>Dikembangkan oleh Farih</p>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const Q={
+SD:[["Ramadhan adalah bulan ke berapa dalam kalender Hijriah?",["Ke-8","Ke-9","Ke-10","Ke-7"],1],
+["Makan di waktu dini hari sebelum Subuh disebut?",["Berbuka","Sahur","Takjil","Imsak"],1],
+["Kita boleh berbuka puasa saat terdengar azan…",["Subuh","Zuhur","Magrib","Isya"],2],
+["Salat sunnah malam yang khas di bulan Ramadhan adalah…",["Dhuha","Tahajud","Tarawih","Tahiyyatul masjid"],2],
+["Hari raya setelah Ramadhan bernama…",["Iduladha","Idulfitri","Maulid","Isra Mikraj"],1],
+["Orang yang berpuasa menahan diri dari…",["Makan dan minum","Tidur","Belajar","Berjalan"],0],
+["Puasa Ramadhan dilakukan selama kurang lebih…",["10 hari","20 hari","29–30 hari","40 hari"],2],
+["Sebelum berpuasa, kita membaca…",["Niat puasa","Doa mandi","Azan","Iqamah"],0],
+["Al-Qur’an diturunkan kepada Nabi…",["Musa","Isa","Muhammad ﷺ","Nuh"],2],
+["Puasa melatih kita untuk menjadi lebih…",["Boros","Sabar","Malas","Pemarah"],1]],
+SMP:[["Kitab suci yang mulai diturunkan pada bulan Ramadhan adalah…",["Taurat","Zabur","Injil","Al-Qur’an"],3],
+["Malam yang lebih baik dari seribu bulan disebut…",["Lailatulqadar","Nisfu Syaban","Malam Jumat","Isra Mikraj"],0],
+["Zakat yang wajib ditunaikan sebelum salat Idulfitri adalah…",["Zakat mal","Zakat fitrah","Zakat emas","Zakat profesi"],1],
+["Surat yang pertama kali diturunkan adalah…",["Al-Fatihah","Al-Ikhlas","Al-‘Alaq","Al-Baqarah"],2],
+["Puasa Ramadhan termasuk rukun Islam yang ke…",["Dua","Tiga","Empat","Lima"],1],
+["Lailatulqadar dicari terutama pada…",["Awal Ramadhan","Sepuluh malam terakhir","Pertengahan Syaban","Awal Syawal"],1],
+["Zakat fitrah dikeluarkan berupa…",["Emas","Hewan ternak","Makanan pokok","Tanah"],2],
+["Yang membatalkan puasa adalah…",["Berkumur","Makan dan minum dengan sengaja","Menyikat gigi","Mandi"],1],
+["Menahan makan dan minum dimulai sejak terbit…",["Matahari","Bulan","Fajar (Subuh)","Dhuha"],2],
+["Salat Tarawih umumnya dikerjakan setelah salat…",["Subuh","Zuhur","Asar","Isya"],3]],
+SMA:[["Perang Badar terjadi pada bulan Ramadhan tahun ke…",["1 H","2 H","5 H","8 H"],1],
+["Peristiwa Fathu Makkah terjadi pada Ramadhan tahun…",["6 H","7 H","8 H","10 H"],2],
+["Kewajiban puasa Ramadhan terdapat dalam QS…",["Al-Baqarah: 183","Al-Ma’idah: 3","An-Nisa: 1","Ali Imran: 18"],0],
+["I‘tikaf adalah…",["Salat berjamaah di rumah","Berdiam di masjid dengan niat ibadah","Membayar zakat","Membaca Al-Qur’an 30 juz"],1],
+["Fidyah wajib dibayar oleh…",["Anak kecil","Musafir","Orang yang tak mampu berpuasa secara permanen","Orang yang lupa makan"],2],
+["Ayat tentang Ramadhan sebagai bulan turunnya Al-Qur’an terdapat dalam QS…",["Al-Fatihah: 1","Al-Baqarah: 185","Yasin: 9","Al-Kahfi: 10"],1],
+["Malam Lailatulqadar disebut dalam surat…",["Al-Ikhlas","Al-‘Asr","Al-Qadr","Al-Kautsar"],2],
+["Yang disunnahkan saat berbuka antara lain…",["Menunda berbuka sampai malam","Berbuka dengan kurma atau air","Tidak berdoa","Makan berlebihan"],1],
+["Syarat wajib puasa Ramadhan adalah…",["Islam, balig, berakal, dan mampu","Kaya raya","Sudah berhaji","Berusia 40 tahun"],0],
+["Hikmah zakat fitrah adalah…",["Menambah harta","Menggantikan salat","Menyucikan orang yang berpuasa dan membantu fakir miskin","Syarat sah salat Id"],2]]};
+
+/* ---------- suara ---------- */
+let ac,muted=false,started=false;
+const SC=[523,554,659,698,784,831,988,1046]; // tangga nada ala Timur Tengah
+function ctx(){if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){};if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f,t=0,d=.9,v=.07,ty='sine'){if(muted)return;const c=ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;o.connect(g);g.connect(c.destination);const n=c.currentTime+t;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start(n);o.stop(n+d+.05)}
+function bedug(){tone(95,0,.5,.25);tone(70,.02,.6,.2)}
+const good=()=>[0,2,4,7].forEach((k,i)=>tone(SC[k],i*.09,.6,.08,'triangle'));
+const bad=()=>{tone(260,0,.35,.06,'sawtooth');tone(196,.15,.4,.05,'sawtooth')};
+const TRACKS=[['Ramadhan1.mp3','Tenang & Syahdu'],['Ramadhan2.mp3','Nasyid Ceria'],['Ramadhan3.mp3','Oud & Piano']];
+let cur=0;try{cur=Math.min(2,+localStorage.getItem('rq_mus')||0)}catch(e){}
+const bgm=new Audio(TRACKS[cur][0]);bgm.loop=true;bgm.volume=.5;let bgmOK=true;bgm.onerror=()=>{bgmOK=false};
+function bgmPlay(){if(!muted&&bgmOK)bgm.play().catch(()=>{bgmOK=false})}
+bgm.preload='auto';bgm.addEventListener('canplay',()=>{bgmOK=true});
+document.addEventListener('click',()=>{if(started&&!muted&&bgm.paused)bgm.play().then(()=>{bgmOK=true}).catch(()=>{})});
+function pickTrack(i){cur=i;try{localStorage.setItem('rq_mus',i)}catch(e){}bgm.src=TRACKS[i][0];bgmOK=true;document.querySelectorAll('#musp button').forEach((b,k)=>b.classList.toggle('sel',k===i));if(started&&!muted)bgm.play().catch(()=>{bgmOK=false})}
+$('#musp').innerHTML='<b>Pilih musik</b>'+TRACKS.map((t,i)=>`<button data-i="${i}">${t[1]}</button>`).join('')+'<small>Tidak ada bunyi? Coba pilih lagu lain.</small>';
+$('#musp').onclick=e=>{const b=e.target.closest('button');if(b)pickTrack(+b.dataset.i)};
+$('#mus').onclick=()=>$('#musp').classList.toggle('on');
+document.querySelectorAll('#musp button')[cur].classList.add('sel');
+setInterval(()=>{if(started&&!muted&&!bgmOK)tone(SC[Math.random()*8|0]/2,0,2.4,.03,'triangle')},2200);
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(muted)bgm.pause();else{ctx();bgmPlay()}};
+
+/* ---------- hiasan ---------- */
+$('#stars').innerHTML=Array.from({length:38},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*3}s"></i>`).join('');
+const lampSvg=(w,c)=>`<svg width="${w}" viewBox="0 0 60 130"><line x1="30" y1="0" x2="30" y2="30" stroke="#d9a62b" stroke-width="2"/><path d="M20 30h20l4 8H16z" fill="#c8901e"/><rect x="14" y="38" width="32" height="52" rx="12" fill="${c}" stroke="#ffe28a" stroke-width="2.5"/><path d="M30 40v48M22 40q-4 26 0 48M38 40q4 26 0 48" stroke="#ffe28a" stroke-width="1.5" fill="none" opacity=".8"/><ellipse cx="30" cy="64" rx="8" ry="14" fill="#fff3b0" opacity=".85"/><path d="M18 90h24l-4 8H22z" fill="#c8901e"/><path d="M30 98v18M26 98l-2 14M34 98l2 14" stroke="#f6c944" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+$('#lamps').innerHTML=[[4,0,.85,'#c0392b',0],[21,45,.6,'#e67e22',-1.2],[72,0,1,'#1f9d6e',-.6],[89,40,.65,'#c0392b',-2]].map(([l,t,s,c,d])=>`<div class="lamp" style="left:${l}%;top:0;animation-delay:${d}s;margin-top:${t}px">${lampSvg(60*s,c)}</div>`).join('');
+function rain(){const r=$('#res');for(let i=0;i<16;i++){const s=document.createElement('span');s.className='fall';s.textContent=['✦','☪','✧','🌙'][i%4];s.style.cssText=`left:${Math.random()*95}%;font-size:${12+Math.random()*16}px;animation-duration:${4+Math.random()*5}s;animation-delay:${Math.random()*4}s`;r.appendChild(s)}}
+
+/* ---------- alur ---------- */
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
+const DEBUG=false; // true = tampilkan kotak peringatan saat tes
+const WEB3='30473edb-0032-4b5d-baa6-53ad957cc9f0';
+const FB={project:'ramadhan-berbagi',key:'AIzaSyBmRC7mp3JnF9XdPXClFYNrVZrCsvIqg3I'};
+const fbUrl=()=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/players`;
+async function api(o){
+  if(o.a==='finish'&&WEB3)fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3,subject:'Peserta Kuis Ramadhan: '+o.name,from_name:'Kuis Ramadhan 2027',nama:o.name,telepon:o.phone,level:o.level,skor:o.score+' / 10',durasi_detik:Math.round(o.ms/1000),selesai:new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})})}).catch(()=>{});
+  if(!FB.project)return null;
+  try{
+    if(o.a==='start'){
+      const r=await fetch(`${fbUrl()}?documentId=${o.phone}&key=${FB.key}`,{method:'POST',body:JSON.stringify({fields:{name:{stringValue:o.name},phone:{stringValue:o.phone},startedAt:{integerValue:String(Date.now())}}})});
+      if(!r.ok&&r.status!==409)console.error('Firebase start',r.status,await r.text());
+      return r.status===409?{dup:true}:{ok:r.ok,status:r.status};
+    }
+    const f={level:{stringValue:o.level},score:{integerValue:String(o.score)},ms:{integerValue:String(o.ms)},finishedAt:{integerValue:String(Date.now())}};
+    const m=Object.keys(f).map(k=>'updateMask.fieldPaths='+k).join('&');
+    const r2=await fetch(`${fbUrl()}/${o.phone}?${m}&key=${FB.key}`,{method:'PATCH',body:JSON.stringify({fields:f})});
+    if(!r2.ok)console.error('Firebase finish',r2.status,await r2.text());
+  }catch(e){return null}
+}
+let P={},db=null,uid=null;
+
+$('#go').onclick=()=>{started=true;bgmPlay();setTimeout(()=>{if(bgm.paused&&!muted){bgmOK=false;console.warn('Musik latar gagal diputar:',bgm.error&&bgm.error.code)}},4000);bedug();good();show('form')};
+
+function normPhone(v){let d=v.replace(/\D/g,'');if(d.startsWith('62'))d='0'+d.slice(2);else if(d.startsWith('8'))d='0'+d;return d}
+async function hid(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rq27:'+p));return[...new Uint8Array(b)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of p)h=(h*33^c.charCodeAt(0))>>>0;return 'h'+h}}
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+$('#next').onclick=async()=>{
+  const nm=$('#nm').value.trim(),hp=normPhone($('#hp').value),e=$('#err');
+  if(nm.length<2)return e.textContent='Namanya diisi dulu ya 🙂';
+  if(!/^08\d{8,11}$/.test(hp))return e.textContent='Nomor telepon belum benar. Contoh: 081234567890';
+  e.textContent='';$('#next').disabled=true;$('#next').textContent='Mengecek…';
+  const id=await hid(hp);let dup=!!lsGet('rq27_'+id);
+  if(!dup&&db){try{const s=await db.doc('claims/'+id).get();if(s.exists)dup=true;else await db.doc('claims/'+id).set({t:Date.now()})}catch(x){}}
+  if(!dup){const r=await api({a:'start',name:nm,phone:hp});if(r&&r.dup)dup=true;if(DEBUG&&(r===null||r.ok===false))alert('TES: gagal simpan ke Firebase. '+(r?'Kode '+r.status:'Tidak terhubung / diblokir browser'))}
+  $('#next').disabled=false;$('#next').textContent='Lanjut';
+  if(dup)return e.textContent='Nomor ini sudah pernah ikut. Satu nomor hanya satu kali main ya 🙏';
+  lsSet('rq27_'+id,'1');P={nm,hp,id,t:Date.now()};
+  $('#hi').textContent='Halo '+nm+'! Kamu kelas berapa?';show('level');good();
+};
+document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{P.lv=b.dataset.l;P.i=0;P.s=0;P.t0=Date.now();bedug();ask()});
+
+function ask(){
+  const set=Q[P.lv],q=set[P.i];show('quiz');
+  $('#lvl').textContent='Level '+P.lv;$('#cnt').textContent=(P.i+1)+' / '+set.length;
+  $('#pb').style.width=(P.i/set.length*100)+'%';$('#q').textContent=q[0];
+  const o=$('#opts');o.innerHTML='';
+  q[1].forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(b,k,q[2]);o.appendChild(b)});
+}
+function pick(b,k,a){
+  const all=[...document.querySelectorAll('.opt')];all.forEach(x=>x.onclick=null);
+  if(k===a){P.s++;b.classList.add('ok');good()}else{b.classList.add('no');all[a].classList.add('ok');bad()}
+  setTimeout(()=>{P.i++;P.i<Q[P.lv].length?ask():finish()},1000);
+}
+async function finish(){
+  P.ms=Date.now()-P.t0;$('#pb').style.width='100%';
+  $('#sc').textContent=P.s+' / '+Q[P.lv].length;
+  $('#msg').textContent=P.s===Q[P.lv].length?'Masyaallah, sempurna! 🌟':P.s>=Q[P.lv].length*.6?'Barakallah, keren banget! 🌙':'Semangat, terus belajar ya 🤍';
+  $('#hpv').textContent=P.hp;show('res');rain();[0,2,4,7,4,7].forEach((k,i)=>tone(SC[k],i*.12,.7,.08,'triangle'));
+  api({a:'finish',name:P.nm,phone:P.hp,level:P.lv,score:P.s,ms:P.ms});
+  if(db&&uid)try{await db.doc('contacts/'+uid+'/entries/'+P.id).set({name:P.nm,phone:P.hp,level:P.lv,score:P.s,ms:P.ms,startedAt:P.t,finishedAt:Date.now(),winner:false})}catch(e){}
+}
+</script>
+</body>
+</html>
